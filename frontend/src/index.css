@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  body {
+    @apply bg-background text-white antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface rounded-2xl p-6 shadow-xl border border-gray-700/40 backdrop-blur-sm;
+  }
+  .input-field {
+    @apply w-full bg-secondary border border-gray-600 rounded-xl px-4 py-3 text-white
+           placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary
+           focus:border-transparent transition-all duration-200;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-teal-400 hover:from-teal-400 hover:to-primary
+           text-slate-900 font-bold py-2.5 px-6 rounded-xl shadow-lg shadow-primary/20
+           hover:shadow-primary/40 transition-all duration-200 active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-secondary hover:bg-gray-700 text-white font-semibold py-2.5 px-6 rounded-xl
+           shadow-sm border border-gray-600 hover:border-gray-500 transition-all duration-200
+           active:scale-95;
+  }
+  .stat-card {
+    @apply card flex items-center space-x-4 hover:-translate-y-1 transition-transform duration-200 cursor-default;
+  }
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase;
+  }
+  .progress-bar-bg {
+    @apply w-full bg-gray-700 rounded-full h-2 overflow-hidden;
+  }
+  .progress-bar-fill {
+    @apply h-2 rounded-full transition-all duration-700 ease-out;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Page entry animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.5s ease-out both; }
+.animate-fade-in    { animation: fadeIn 0.4s ease-out both; }
+.animate-scale-in   { animation: scaleIn 0.4s ease-out both; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
